@@ -1,7 +1,6 @@
 RISK_REGISTER.md
 # TeamBase Risk Register
 
-This register covers the public TeamBase app, its PostgreSQL database, and the GitHub Actions and Render deployment pipeline. The ratings and owner roles are proposed for your two-person team. Assign names to the roles before handoff. GitHub CI has passed, and the live Render deployment still needs confirmation.
 | ID | Risk | Likelihood / impact | Mitigation and response | Owner |
 |---|---|---|---|---|
 | R1 | **Database expiration or data loss.** Teams, rosters, and schedules could become unavailable. | High / High on the free plan | Record the database expiration date. If data must be kept, agree on an upgrade or migration before expiry. Keep an encrypted export and test restoring it to a separate database. Free Render PostgreSQL expires after 30 days and has no managed recovery. | Render owner |
