@@ -43,3 +43,15 @@ A change is done only when:
 - The relevant docs are updated and the PR reflects the work accurately.
 
 See [docs/QA_PLAN.md](./docs/QA_PLAN.md) for the project QA checklist.
+
+## Continuous integration
+
+Run `npm ci`, `npm run lint`, and `npm test` locally with Node.js 24 before opening a pull request. GitHub Actions runs lint, the Node test suite, and a Docker Compose smoke test on every pull request.
+
+A repository administrator can enable merge blocking after GitHub Actions reports the new checks. In **Settings > Rules > Rulesets**, create or update an active branch ruleset targeting `main`. Enable **Require a pull request before merging** and **Require status checks to pass before merging**. Add these checks and select GitHub Actions as their source when available.
+
+- `TeamBase lint`
+- `TeamBase tests`
+- `TeamBase Compose smoke test`
+
+Keep the bypass list empty if the checks should apply to everyone. See [GitHub's repository ruleset instructions](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository).
