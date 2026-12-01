@@ -120,3 +120,15 @@ Use this quick verification guide for the TA or reviewer:
 ## Notes
 
 This project uses PostgreSQL-compatible SQL throughout, while local development runs on embedded PGlite to keep setup simple for demos and class checks.
+
+## Run with Docker Compose
+
+With Docker and Docker Compose running, start the app and PostgreSQL from the repository root.
+
+```sh
+docker compose up --build --wait
+```
+
+Open http://localhost:3000. TeamBase applies migrations and loads the demo accounts on startup. Compose publishes the app on loopback only and keeps PostgreSQL on the Compose network. The database credentials and seeded accounts are for local development. Set `APP_PORT=3001` in a root `.env` file if port 3000 is taken, then open http://localhost:3001.
+
+Use `docker compose logs -f app` to view application logs. Run `docker compose down` to stop the stack and keep the PostgreSQL data. The named volume is reused on the next start.
