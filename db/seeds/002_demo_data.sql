@@ -1,7 +1,7 @@
 -- Demo data so a fresh install has something to look at. Local/dev only.
 -- Safe to re-run: every insert is guarded by NOT EXISTS.
 -- Builds on 001_test_accounts.sql (Owner, Brickhouse, Player, Michael).
--- All demo passwords: 123456 (Michael: 654321). Dates are relative to today.
+-- All demo passwords: 123456 (Michael: 654321). Dates are relative to today. 
 
 -- Coach demo account (same bcrypt hash as Owner@email.com, password 123456)
 INSERT INTO users (name, email, password_hash, role)
